@@ -1,0 +1,40 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function ownsLibrary(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function optionalString(value) {
+      return value == null || value is string;
+    }
+
+    function validItem(itemId) {
+      let item = request.resource.data;
+      let fields = [
+        'media_type', 'tmdb_id', 'status', 'is_liked', 'title', 'release_year',
+        'backdrop_path', 'poster_path', 'vote_average', 'updated_at'
+      ];
+      return item.keys().hasOnly(fields) && item.keys().hasAll(fields)
+        && item.media_type in ['movie', 'tv']
+        && item.tmdb_id is int && item.tmdb_id > 0
+        && itemId == item.media_type + '_' + string(item.tmdb_id)
+        && item.status in ['none', 'watchlist', 'watched']
+        && item.is_liked is bool && (item.status != 'none' || item.is_liked)
+        && item.title is string
+        && optionalString(item.release_year)
+        && optionalString(item.backdrop_path)
+        && optionalString(item.poster_path)
+        && (item.vote_average == null || (item.vote_average is number && item.vote_average >= 0 && item.vote_average <= 10))
+        && item.updated_at is int && item.updated_at > 0;
+    }
+
+    match /users/{uid}/library/{itemId} {
+      allow read, delete: if ownsLibrary(uid);
+      allow create: if ownsLibrary(uid) && validItem(itemId);
+      allow update: if ownsLibrary(uid) && validItem(itemId)
+        && request.resource.data.updated_at >= resource.data.updated_at;
+    }
+  }
+}

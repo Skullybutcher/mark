@@ -1,0 +1,5 @@
+.portrait {
+  position: absolute;
+  inset: 0;
+  filter: grayscale(100%);
+}

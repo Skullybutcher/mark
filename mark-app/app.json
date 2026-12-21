@@ -1,0 +1,75 @@
+{
+  "expo": {
+    "name": "Mark",
+    "slug": "mark-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/brand/mark-app-icon-dark.png",
+    "scheme": "markapp",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "icon": {
+        "light": "./assets/brand/mark-app-icon-light.png",
+        "dark": "./assets/brand/mark-app-icon-dark.png"
+      }
+    },
+    "android": {
+      "package": "com.moviesdb.mark",
+      "googleServicesFile": "./google-services.json",
+      "adaptiveIcon": {
+        "backgroundColor": "#000000",
+        "foregroundImage": "./assets/brand/mark-adaptive-foreground.png",
+        "monochromeImage": "./assets/brand/mark-adaptive-foreground.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "server",
+      "favicon": "./assets/brand/mark-favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "headers": {
+            "Cross-Origin-Embedder-Policy": "credentialless",
+            "Cross-Origin-Opener-Policy": "same-origin"
+          }
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFFFFF",
+          "image": "./assets/brand/mark-glyph-light.png",
+          "imageWidth": 76,
+          "dark": {
+            "backgroundColor": "#0A0A0A",
+            "image": "./assets/brand/mark-glyph-dark.png"
+          }
+        }
+      ],
+      "expo-font",
+      "expo-secure-store",
+      "expo-sqlite",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "useLegacyPackaging": true,
+            "enableBundleCompression": true
+          }
+        }
+      ],
+      "./plugins/withAndroidBuildFixes",
+      "./plugins/withFirebaseAndroid",
+      "@react-native-google-signin/google-signin"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
