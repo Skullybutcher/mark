@@ -51,7 +51,9 @@ export function maskCredential(value: string): string {
 
 async function validateCredential(kind: Credential, value: string | null) {
   const trimmed = value?.trim() ?? '';
-  const next = (kind === 'tmdbToken' ? trimmed.replace(/^Bearer\s+/i, '') : trimmed) || null;
+  const next = (kind === 'tmdbToken'
+    ? trimmed.replace(/^Bearer\s+/i, '').replace(/\s+/g, '')
+    : trimmed) || null;
   if (value !== null && !next) throw new ApiError(400, 'invalid_key', 'Enter a key before saving.');
   if (next) {
     const valid = await (kind === 'tmdbToken' ? validateTmdbToken(next) : validateOmdbKey(next));

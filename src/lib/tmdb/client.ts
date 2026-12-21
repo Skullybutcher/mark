@@ -6,9 +6,22 @@ const base = 'https://api.themoviedb.org/3';
 type Params = Record<string, string | number | boolean | undefined>;
 
 export async function validateTmdbToken(token: string): Promise<boolean> {
-  const response = await fetchWithTimeout(base + '/authentication', {
-    headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
-  });
+  let response: Response;
+  try {
+    response = await fetchWithTimeout(base + '/authentication', {
+      headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
+    }, 30_000);
+  } catch (error) {
+    if (__DEV__) {
+      const details = error instanceof Error ? error.message : 'unknown error';
+      console.warn('[TMDB validation] request failed', {
+        name: error instanceof Error ? error.name : 'unknown',
+        message: token ? details.replaceAll(token, '[redacted]') : details,
+      });
+    }
+    throw new ApiError(504, 'tmdb_unavailable', 'Could not reach TMDB. Check your internet connection or Private DNS settings, then try again.');
+  }
+  if (__DEV__) console.warn('[TMDB validation] response status', response.status);
   if (response.status === 401 || response.status === 403) return false;
   if (!response.ok) throw new ApiError(response.status, 'tmdb_unavailable', 'TMDB could not verify the token. Try again.');
   const result: { success?: boolean } = await response.json();
