@@ -1,8 +1,9 @@
 import { ApiError, fetchWithTimeout, MissingApiKeyError } from '../api';
 import { TtlCache } from '../cache';
 import { getProviderKey } from '../credentials';
+import { tmdbApiBase } from './proxy';
 
-const base = 'https://api.themoviedb.org/3';
+const base = tmdbApiBase;
 type Params = Record<string, string | number | boolean | undefined>;
 
 export async function validateTmdbToken(token: string): Promise<boolean> {

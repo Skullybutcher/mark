@@ -1,3 +1,5 @@
+import { tmdbProxyOrigin } from './tmdb/proxy';
+
 export class ApiError extends Error {
   constructor(public status: number, public code: string, message: string) {
     super(message);
@@ -16,8 +18,8 @@ export class MissingApiKeyError extends ApiError {
 
 export async function fetchWithTimeout(url: string, options: RequestInit = {}, timeoutMs = 8000): Promise<Response> {
   const { origin } = new URL(url);
-  if (origin !== 'https://api.themoviedb.org' && origin !== 'https://www.omdbapi.com') {
-    throw new ApiError(400, 'unsupported_origin', 'Requests must go directly to TMDB or OMDb.');
+  if (origin !== 'https://api.themoviedb.org' && origin !== 'https://www.omdbapi.com' && origin !== tmdbProxyOrigin) {
+    throw new ApiError(400, 'unsupported_origin', 'Unsupported provider origin.');
   }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
