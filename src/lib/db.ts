@@ -44,6 +44,14 @@ const schema = `
     expires_at INTEGER NOT NULL,
     PRIMARY KEY (imdb_id, season_number)
   );
+
+  CREATE TABLE IF NOT EXISTS series_graph_season_cache (
+    tmdb_id INTEGER NOT NULL,
+    season_number INTEGER NOT NULL,
+    ratings_blob BLOB NOT NULL,
+    expires_at INTEGER NOT NULL,
+    PRIMARY KEY (tmdb_id, season_number)
+  );
 `;
 
 const connections = new Map<string, Promise<SQLite.SQLiteDatabase>>();
@@ -87,7 +95,8 @@ export async function getRatingCacheSizeBytes(): Promise<number> {
   const row = await db.getFirstAsync<{ bytes: number }>(`
     SELECT
       COALESCE((SELECT SUM(2 * LENGTH(imdb_id) + 25) FROM omdb_title_cache), 0) +
-      COALESCE((SELECT SUM(LENGTH(ratings_blob) + 2 * LENGTH(imdb_id) + 28) FROM omdb_season_cache), 0) AS bytes
+      COALESCE((SELECT SUM(LENGTH(ratings_blob) + 2 * LENGTH(imdb_id) + 28) FROM omdb_season_cache), 0) +
+      COALESCE((SELECT SUM(LENGTH(ratings_blob) + 32) FROM series_graph_season_cache), 0) AS bytes
   `);
   return row?.bytes ?? 0;
 }
@@ -98,6 +107,7 @@ export function clearRatingCache(): Promise<void> {
     await db.withTransactionAsync(async () => {
       await db.runAsync('DELETE FROM omdb_title_cache');
       await db.runAsync('DELETE FROM omdb_season_cache');
+      await db.runAsync('DELETE FROM series_graph_season_cache');
     });
   });
 }

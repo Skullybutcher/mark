@@ -24,6 +24,15 @@ The Expo config enables code and resource shrinking and compresses the embedded 
 
 The output is `android/app/build/outputs/apk/release/app-release.apk`. The stock local Gradle signing setup uses the debug key. Set up your intended release signing key before distributing the APK.
 
+## Release notes
+
+### IMDb episode ratings update
+
+- Improved IMDb episode rating coverage in the TV detail heatmap. Ratings match TMDB season and episode numbers.
+- Episode ratings are cached locally for 12 hours in compact SQLite storage. Settings shows the cache size and lets you clear it.
+- OMDb can fill missing scores or supply ratings when the primary source is unavailable, if an OMDb key is configured.
+- The standalone ARM64 release APK is about 26 MiB with code and resource shrinking enabled. It runs on compatible Android phones without Metro.
+
 ## Checks
 
 ```bash

@@ -238,7 +238,7 @@ export default function SettingsScreen() {
                     .finally(() => setSavingPreference(false));
                 }} />
             </View>
-            <Text style={muted}>Falls back to TMDB if no OMDb key is set.</Text>
+            <Text style={muted}>IMDb episode ratings use Series Graph, with OMDb as a fallback.</Text>
           </View>
         </Section>
 

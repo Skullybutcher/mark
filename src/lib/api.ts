@@ -18,7 +18,7 @@ export class MissingApiKeyError extends ApiError {
 
 export async function fetchWithTimeout(url: string, options: RequestInit = {}, timeoutMs = 8000): Promise<Response> {
   const { origin } = new URL(url);
-  if (origin !== 'https://api.themoviedb.org' && origin !== 'https://www.omdbapi.com' && origin !== tmdbProxyOrigin) {
+  if (origin !== 'https://api.themoviedb.org' && origin !== 'https://www.omdbapi.com' && origin !== 'https://seriesgraph.com' && origin !== tmdbProxyOrigin) {
     throw new ApiError(400, 'unsupported_origin', 'Unsupported provider origin.');
   }
   const controller = new AbortController();
