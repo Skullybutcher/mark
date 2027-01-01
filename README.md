@@ -43,7 +43,11 @@ The output is `android/app/build/outputs/apk/release/app-release.apk`. The stock
 
 ## Third-party data
 
-TMDB supplies movie and series metadata and artwork. Mark retrieves IMDb episode scores through the Series Graph website's Public Ratings feed and can fall back to OMDb. The website feed is separate from the documented Series Graph community API. These data sources have their own terms and are outside the repository's [Expo license notice](LICENSE).
+TMDB supplies movie and series metadata and artwork. Mark retrieves IMDb episode scores through the Series Graph website's Public Ratings feed and can fall back to OMDb. The website feed is separate from the documented Series Graph community API. These data sources have their own terms.
+
+## License
+
+Mark's source code is licensed under the [MIT License](LICENSE), which also preserves the original Expo copyright notice. Third-party data and assets are governed by their respective terms.
 
 ## Checks
 
