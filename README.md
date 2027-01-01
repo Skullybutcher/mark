@@ -33,6 +33,18 @@ The output is `android/app/build/outputs/apk/release/app-release.apk`. The stock
 - OMDb can fill missing scores or supply ratings when the primary source is unavailable, if an OMDb key is configured.
 - The standalone ARM64 release APK is about 26 MiB with code and resource shrinking enabled. It runs on compatible Android phones without Metro.
 
+## To do
+
+- [ ] **Fuzzy and story-based search.** Find titles despite spelling mistakes, combine cast names (for example, films with Shah Rukh Khan and Deepika Padukone), and search by remembered plot details or keywords.
+- [ ] **Recommendations on Home.** Add a recommendations view based on watch history, using similar genres and titles the user has enjoyed. Exclude titles already marked watched.
+- [ ] **Guided TMDB and OMDb setup.** Add an animated walkthrough that opens the provider's site, guides users through account creation and getting their credentials, then helps them return to Mark to paste, validate, and save the TMDB access token or OMDb API key.
+
+- [ ] **IMDb first across Mark.** Default the series episode heatmap to IMDb and show IMDb before other ratings wherever scores appear. Fall back to clearly labeled TMDB ratings when IMDb is unavailable, and preserve any explicit source preference.
+
+## Third-party data
+
+TMDB supplies movie and series metadata and artwork. Mark retrieves IMDb episode scores through the Series Graph website's Public Ratings feed and can fall back to OMDb. The website feed is separate from the documented Series Graph community API. These data sources have their own terms and are outside the repository's [Expo license notice](LICENSE).
+
 ## Checks
 
 ```bash
